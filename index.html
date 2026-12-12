@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<!-- STAVITEL_WEB_PROJECT: dfd -->
+<html lang="cs" data-theme-mode="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DFD COMPANY - eu, s.r.o. — Autolakovna, klempírna Štětí &amp; výroba návěsů</title>
+  <meta name="description" content="DFD-LAKOVNA Štětí (Stračenská 752) — profesionální autolakovna, autoklempírna, opravy po nehodách, odtahová služba, autoservis a zakázková výroba speciálních rozkládacích návěsů.">
+  <meta name="theme-color" content="#0891b2">
+  <meta property="og:title" content="DFD-LAKOVNA Štětí | DFD COMPANY - eu, s.r.o.">
+  <meta property="og:description" content="Profesionální lakování osobních i dodávkových vozidel, klempířské opravy karoserií, řešení nehod, odtahy a výroba speciálních rozkládacích návěsů.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('dfd_theme_mode') || 'auto';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = (mode === 'light' || mode === 'dark') ? mode : (sysDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-mode', mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#uvod" class="brand" aria-label="DFD COMPANY — návrat nahoru">
+        <img src="favicon.svg" alt="" class="brand-icon" width="38" height="38">
+        <span class="brand-text">
+          <strong>DFD-LAKOVNA</strong>
+          <small>DFD COMPANY - eu, s.r.o. • Štětí</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Hlavní navigace">
+        <a href="#sluzby">Služby</a>
+        <a href="#promena">Lakovací box</a>
+        <a href="#poptavka">Kalkulace &amp; Poptávka</a>
+        <a href="#navesy">Speciální návěsy</a>
+        <a href="#kontakt">Kontakt &amp; Mapa</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-segmented" role="group" aria-label="Režim barevného motivu">
+          <button type="button" class="theme-seg-btn" data-theme-set="auto" title="Automaticky podle systému">Auto</button>
+          <button type="button" class="theme-seg-btn" data-theme-set="light" title="Světlý denní režim">☀️ Den</button>
+          <button type="button" class="theme-seg-btn" data-theme-set="dark" title="Tmavý noční režim">🌙 Noc</button>
+        </div>
+        <button type="button" class="menu-btn" id="mobileMenuBtn" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="uvod">
+    <!-- 1. HERO SEKCE -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-badge">
+            <span class="status-dot"></span>
+            Autolakovna • Klempírna • Odtahy • Zakázkové návěsy
+          </div>
+          <h1>Z poškozené karoserie zpět do továrního lesku.</h1>
+          <p class="hero-lead">
+            V provozovně <strong>DFD-LAKOVNA ve Štětí</strong> zajišťujeme precizní lakování a klempířské opravy osobních, terénních i dodávkových vozidel, kompletní servis po dopravních nehodách včetně odtahu i zakázkovou výrobu speciálních rozkládacích návěsů.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#poptavka" class="btn btn-primary">🎨 Nezávazně poptat lakování / opravu</a>
+            <a href="tel:+420775897798" class="btn btn-outline">📞 +420 775 897 798</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>Štětí — Stračenská 752</strong>
+              <span>provozovna v areálu Labyrint</span>
+            </div>
+            <div class="metric-item">
+              <strong>Po–Pá 08:00 – 16:30</strong>
+              <span>osobní, SUV i užitkové vozy</span>
+            </div>
+            <div class="metric-item">
+              <strong>Od odtahu po lak</strong>
+              <span>vše na jednom místě</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VITRÍNA PLAKÁTU DFD-LAKOVNA -->
+        <div class="hero-poster-wrap" id="promena">
+          <div class="poster-card" id="posterFrame">
+            <div class="poster-card-top">
+              <span class="poster-pill">✨ DFD-LAKOVNA • Proměna laku</span>
+              <button type="button" class="chip-btn hidden" id="btnZoomPoster" aria-label="Zvětšit plakát na celou obrazovku">🔍 Zvětšit plakát</button>
+            </div>
+
+            <!-- Skutečný nahraný plakát z assets/plakat-dfd.jpg (.png / .webp) -->
+            <div class="poster-media-box">
+              <img id="posterImg" class="poster-img hidden" alt="Plakát DFD-LAKOVNA — Ford Mustang GT projíždějící lakovacím boxem">
+
+              <!-- Čistá vestavěná vizualizace, dokud není obrázek nahrán do assets/ -->
+              <div id="posterFallback" class="poster-fallback">
+                <div class="portal-arch-graphic" aria-hidden="true">
+                  <div class="portal-sign">DFD-LAKOVNA</div>
+                  <div class="portal-split">
+                    <div class="split-before">
+                      <span class="split-tag">PŘED VJEZDEM</span>
+                      <strong>Poškozený &amp; matný díl</strong>
+                      <p>Škrábance, promáčkliny po nehodě, koroze a zašlý lak</p>
+                    </div>
+                    <div class="split-arrow">⚡</div>
+                    <div class="split-after">
+                      <span class="split-tag">VÝJEZD Z BOXU</span>
+                      <strong>Zrcadlový tovární lak</strong>
+                      <p>Přesná receptura odstínu, hluboký lesk a trvalá ochrana</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="poster-card-foot">
+              <span>Přesné míchání metalických i perleťových odstínů</span>
+              <a href="#poptavka" class="link-arrow">Vybrat díly k opravě →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HLAVNÍ SLUŽBY -->
+    <section class="section section-alt" id="sluzby">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Kompletní péče o vozidla</span>
+          <h2>Co pro vás v DFD COMPANY zajistíme</h2>
+          <p>
+            Spojujeme moderní lakýrnické zázemí, klempířskou dílnu, autoservis a odtahovou techniku tak, abyste po nehodě nebo při opravě vozu nemuseli obíhat několik různých firem.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Autolakovna</h3>
+            <p>Profesionální lakování jednotlivých dílů i celých karoserií osobních, terénních a dodávkových vozidel v lakovacím boxu s přesným tónováním barvy podle kódu i reálného stáří laku.</p>
+            <ul class="clean-list">
+              <li>Lakování nárazníků, kapot, blatníků, dveří i střech</li>
+              <li>Opravy hlubokých škrábanců, oděrek z parkovišť a loupajícího se laku</li>
+              <li>Rozstřiky sousedních dílů k dosažení neviditelného přechodu</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🔧</div>
+            <h3>Autoklempírna &amp; karoserie</h3>
+            <p>Opravy deformovaných a korodovaných částí karoserie před samotným lakováním — od drobných promáčklin až po rozsáhlejší poškození po střetu.</p>
+            <ul class="clean-list">
+              <li>Rovnání, pasování a výměny poškozených karosářských dílů</li>
+              <li>Opravy prahů, lemů blatníků a antikorozní ošetření</li>
+              <li>Pečlivá příprava podkladu pro dlouhou životnost nového laku</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🚨</div>
+            <h3>Odtahová služba &amp; nehody</h3>
+            <p>Rychlá pomoc motoristům v nouzi. Nepojízdný nebo havarovaný vůz přivezeme přímo k nám na dílnu ve Štětí a postaráme se o kompletní uvedení zpět do provozu.</p>
+            <ul class="clean-list">
+              <li>Odtah osobních a užitkových vozidel po nehodě či poruše</li>
+              <li>Opravy škod z povinného ručení i havarijního pojištění</li>
+              <li>Zajištění ekologické likvidace dosloužilých vozidel</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🚛</div>
+            <h3>Autoservis &amp; doprava</h3>
+            <p>Zajišťujeme běžný mechanický servis vozidel v návaznosti na opravy karoserie a provozujeme lehkou i střední nákladní silniční dopravu.</p>
+            <ul class="clean-list">
+              <li>Mechanické opravy a údržba osobních i dodávkových aut</li>
+              <li>Kontrola a nastrojení vozu po klempířské a lakýrnické opravě</li>
+              <li>Vnitrostátní lehká a střední nákladní doprava</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SPECIÁLNÍ ROZKLÁDACÍ NÁVĚSY NA MÍRU -->
+    <section class="section" id="navesy">
+      <div class="container">
+        <div class="trailer-spotlight">
+          <div class="trailer-copy">
+            <span class="section-tag">Zakázková strojírenská výroba</span>
+            <h2>Výroba a úpravy speciálních rozkládacích návěsů</h2>
+            <p>
+              Vedle autolakovny se společnost <strong>DFD COMPANY - eu, s.r.o.</strong> specializuje na vývoj, konstrukci a povrchovou úpravu <strong>unikátních rozkládacích návěsů na míru</strong> pro prezentace, mobilní zázemí, motorsport, gastronomii i speciální přepravu.
+            </p>
+            <div class="trailer-pills">
+              <span>📐 Konstrukce přesně podle zadání</span>
+              <span>🔩 Vlastní kovovýroba &amp; montáž</span>
+              <span>🛡️ Odolné průmyslové lakování</span>
+            </div>
+          </div>
+          <div class="trailer-cta-box">
+            <strong>Řešíte atypický návěs nebo nástavbu?</strong>
+            <p>Probereme technické parametry, rozměry v rozloženém stavu i povrchovou úpravu přímo s vámi.</p>
+            <a href="#poptavka" class="btn btn-primary btn-block" data-preset-trailer="1">Poptat výrobu / lakování návěsu →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERAKTIVNÍ KONFIGURÁTOR POPTÁVKY LAKOVÁNÍ / OPRAVY -->
+    <section class="section section-alt" id="poptavka">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Rychlá online poptávka</span>
+          <h2>Vyberte poškozené díly a pošlete nám nezávaznou poptávku</h2>
+          <p>
+            Naklikejte díly karoserie, které potřebují nalakovat nebo opravit, doplňte model vozu a kontakt. Obratem se vám ozveme s termínem prohlídky a návrhem postupu.
+          </p>
+        </div>
+
+        <div class="configurator-grid">
+          <!-- LEVÝ PANEL: KLIKACÍ VÝBĚR VOZU A DÍLŮ -->
+          <div class="parts-panel">
+            <div class="panel-step-label">1. Typ vozidla / zakázky</div>
+            <div class="vehicle-tabs" id="vehicleTabs" role="group" aria-label="Typ vozidla">
+              <button type="button" class="veh-btn is-active" data-vehicle="Osobní vůz">🚗 Osobní vůz</button>
+              <button type="button" class="veh-btn" data-vehicle="SUV / Terénní">🚙 SUV / Terénní</button>
+              <button type="button" class="veh-btn" data-vehicle="Dodávka / Užitkový">🚐 Dodávka</button>
+              <button type="button" class="veh-btn" data-vehicle="Speciální návěs / Konstrukce">🚛 Návěs / Konstrukce</button>
+            </div>
+
+            <div class="parts-header-row">
+              <div class="panel-step-label">2. Označte díly k lakování nebo opravě</div>
+              <button type="button" class="chip-btn" id="btnClearParts">Vyčistit výběr</button>
+            </div>
+
+            <div class="parts-chips-grid" id="partsGrid">
+              <button type="button" class="part-chip" data-part="Přední nárazník">Přední nárazník</button>
+              <button type="button" class="part-chip" data-part="Kapota">Kapota</button>
+              <button type="button" class="part-chip" data-part="Levý přední blatník">LP blatník</button>
+              <button type="button" class="part-chip" data-part="Pravý přední blatník">PP blatník</button>
+              <button type="button" class="part-chip" data-part="Levé dveře (přední / zadní)">Levé dveře</button>
+              <button type="button" class="part-chip" data-part="Pravé dveře (přední / zadní)">Pravé dveře</button>
+              <button type="button" class="part-chip" data-part="Levý zadní blatník / bočnice">LZ blatník / bočnice</button>
+              <button type="button" class="part-chip" data-part="Pravý zadní blatník / bočnice">PZ blatník / bočnice</button>
+              <button type="button" class="part-chip" data-part="Zadní nárazník">Zadní nárazník</button>
+              <button type="button" class="part-chip" data-part="Páté dveře / víko kufru">Víko kufru / 5. dveře</button>
+              <button type="button" class="part-chip" data-part="Střecha">Střecha</button>
+              <button type="button" class="part-chip" data-part="Prahy / lemy / zrcátka">Prahy / lemy / zrcátka</button>
+              <button type="button" class="part-chip part-chip-wide" data-part="Celolak / kompletní oprava po nehodě">✨ Celolak nebo kompletní oprava po havárii</button>
+              <button type="button" class="part-chip part-chip-wide" data-part="Zakázkový rozkládací návěs / konstrukce">🔩 Zakázková výroba či lakování rozkládacího návěsu</button>
+            </div>
+
+            <div class="parts-status-bar">
+              <span>Vybrané položky: <strong id="selectedPartsCount">zatím nic nevybráno</strong></span>
+            </div>
+          </div>
+
+          <!-- PRAVÝ PANEL: FORMULÁŘ KONTAKTU -->
+          <div class="inquiry-form-panel">
+            <form id="inquiryForm" novalidate>
+              <div class="field-group">
+                <label for="serviceScope">3. Rozsah požadované práce</label>
+                <select id="serviceScope">
+                  <option value="Lakování a oprava laku (škrábance, oděrky, matný lak)">Lakování a oprava laku (škrábance, oděrky, matný lak)</option>
+                  <option value="Klempířská oprava + lakování (promáčkliny, koroze, výměna dílu)">Klempířská oprava + lakování (promáčkliny, koroze, výměna dílu)</option>
+                  <option value="Oprava po dopravní nehodě / pojistná událost (příp. odtah)">Oprava po dopravní nehodě / pojistná událost (příp. odtah)</option>
+                  <option value="Výroba nebo úprava speciálního rozkládacího návěsu">Výroba nebo úprava speciálního rozkládacího návěsu</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="carModel">Značka, model vozu a barva (nebo specifikace návěsu) *</label>
+                <input type="text" id="carModel" required placeholder="Např. Škoda Superb III, černá metalíza / Ford Transit...">
+              </div>
+
+              <div class="form-row-two">
+                <div class="field-group">
+                  <label for="clientName">Jméno a příjmení / Firma *</label>
+                  <input type="text" id="clientName" required placeholder="Jan Novák" autocomplete="name">
+                </div>
+                <div class="field-group">
+                  <label for="clientPhone">Telefon *</label>
+                  <input type="tel" id="clientPhone" required placeholder="+420 777 123 456" autocomplete="tel">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="clientEmail">E-mail *</label>
+                <input type="email" id="clientEmail" required placeholder="vas@email.cz" autocomplete="email">
+              </div>
+
+              <div class="field-group">
+                <label for="clientNote">Popis poškození nebo požadavku</label>
+                <textarea id="clientNote" rows="3" placeholder="Stručně popište poškození, případně zda potřebujete odtah nebo zda máte fotky k zaslání e-mailem..."></textarea>
+              </div>
+
+              <div class="form-alert hidden" id="inquiryAlert" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                📨 Připravit a odeslat poptávku do DFD-LAKOVNY
+              </button>
+            </form>
+
+            <!-- SOUHRN PŘIPRAVENÉ POPTÁVKY -->
+            <div class="inquiry-result hidden" id="inquiryResultBox">
+              <div class="success-head">
+                <span class="success-icon">✅</span>
+                <div>
+                  <h3>Souhrn poptávky je připraven k odeslání</h3>
+                  <p>Klikněte na tlačítko níže pro odeslání e-mailem na <strong>info@dfd-company.eu</strong> (do e-mailu můžete rovnou přiložit i fotky poškození).</p>
+                </div>
+              </div>
+              <pre class="summary-pre" id="inquirySummaryPre"></pre>
+              <div class="card-actions">
+                <a href="mailto:info@dfd-company.eu" class="btn btn-primary" id="btnMailInquiry">📧 Otevřít v e-mailu a odeslat</a>
+                <button type="button" class="btn btn-outline" id="btnCopyInquiry">📋 Zkopírovat text</button>
+                <button type="button" class="btn btn-outline" id="btnResetInquiry">Upravit / nová poptávka</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KONTAKT, PROVOZOVNA ŠTĚTÍ A FAKTURAČNÍ ÚDAJE -->
+    <section class="section" id="kontakt">
+      <div class="container dual-cards-grid">
+        <div class="spotlight-card">
+          <div>
+            <span class="section-tag">Provozovna autolakovny &amp; dílny</span>
+            <h2>Kde nás najdete ve Štětí</h2>
+            <p>
+              Provozovna <strong>DFD-LAKOVNA</strong> se nachází v průmyslovém areálu Labyrint na adrese <strong>Stračenská 752, 411 08 Štětí</strong> s pohodlným příjezdem i pro odtahové vozy, dodávky a nákladní soupravy.
+            </p>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <div>
+                  <small>Adresa provozovny</small>
+                  <span class="contact-val">Stračenská 752, 411 08 Štětí</span>
+                </div>
+                <button type="button" class="copy-chip" data-copy-value="Stračenská 752, 411 08 Štětí" data-copy-msg="Adresa provozovny zkopírována">📋 Kopírovat</button>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <small>Provozní doba</small>
+                  <span class="contact-val">Pondělí – Pátek: 08:00 – 16:30</span>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <small>GPS souřadnice vjezdu</small>
+                  <code>50.451860N, 14.396040E</code>
+                </div>
+                <button type="button" class="copy-chip" data-copy-value="50.451860, 14.396040" data-copy-msg="GPS souřadnice zkopírovány">📋 GPS</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a href="https://mapy.cz/zakladni?x=14.396040&amp;y=50.451860&amp;z=16&amp;q=Stra%C4%8Densk%C3%A1%20752%20%C5%A0t%C4%9Bt%C3%AD" target="_blank" rel="noopener" class="btn btn-primary">🗺️ Navigovat přes Mapy.cz</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=50.451860,14.396040" target="_blank" rel="noopener" class="btn btn-outline">📍 Google Maps</a>
+          </div>
+        </div>
+
+        <div class="spotlight-card">
+          <div>
+            <span class="section-tag">Přímé spojení &amp; identifikace</span>
+            <h2>Kontaktní a firemní údaje</h2>
+            <p>
+              Zavolejte nám pro domluvu termínu přistavení vozu, odtahu po nehodě nebo konzultaci zakázkové výroby.
+            </p>
+
+            <div class="contact-rows">
+              <div class="contact-row">
+                <div>
+                  <small>Kontaktní osoba &amp; telefon</small>
+                  <a href="tel:+420775897798" class="contact-val">David Procházka • +420 775 897 798</a>
+                </div>
+                <button type="button" class="copy-chip" data-copy-value="+420 775 897 798" data-copy-msg="Telefonní číslo zkopírováno">📋 Kopírovat</button>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <small>E-mail</small>
+                  <a href="mailto:info@dfd-company.eu" class="contact-val">info@dfd-company.eu</a>
+                </div>
+                <button type="button" class="copy-chip" data-copy-value="info@dfd-company.eu" data-copy-msg="E-mail zkopírován">📋 Kopírovat</button>
+              </div>
+
+              <div class="contact-row">
+                <div>
+                  <small>Fakturační údaje společnosti</small>
+                  <span class="contact-val">DFD COMPANY - eu, s.r.o.</span>
+                  <small>Křižovnická 86/6, Staré Město, 110 00 Praha 1 • IČO: 07328150 • DIČ: CZ07328150 • DS: eg2ddpx</small>
+                </div>
+                <button type="button" class="copy-chip" data-copy-value="07328150" data-copy-msg="IČO 07328150 zkopírováno">📋 IČO</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a href="https://www.facebook.com/Dfdlakovna" target="_blank" rel="noopener" class="btn btn-outline">📘 Facebook DFD Lakovna</a>
+            <a href="https://www.instagram.com/dfd_lakovna_/" target="_blank" rel="noopener" class="btn btn-outline">📸 Instagram @dfd_lakovna_</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX PRO ZVĚTŠENÍ PLAKÁTU -->
+  <div class="lightbox-backdrop hidden" id="posterLightbox" role="dialog" aria-modal="true" aria-label="Náhled plakátu DFD-LAKOVNA">
+    <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="Zavřít náhled">✕ Zavřít</button>
+    <img id="lightboxImg" src="" alt="Plakát DFD-LAKOVNA v plném rozlišení">
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="favicon.svg" alt="" width="24" height="24">
+        <span>DFD COMPANY - eu, s.r.o. • <a href="https://xn--mare-j6a.eu/" target="_blank" rel="noopener" class="creator-link">© 2026 Created by Pavel Mareš (mareš.eu)</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="#sluzby">Služby</a>
+        <a href="#navesy">Speciální návěsy</a>
+        <a href="#poptavka">Poptávka</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
